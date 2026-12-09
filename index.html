@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio — Panuwat Woeiram | Frontend Developer / Web Developer / IoT Developer" />
+  <meta name="description" content="Panuwat Woeiram | ผลงานพัฒนาเว็บและระบบ IoT" />
   <title>Panuwat Woeiram | Portfolio</title>
 
   <!-- ฟอนต์อ่านง่าย: Sarabun (ไทย) + Inter (อังกฤษ) -->
@@ -14,26 +14,27 @@
   <!-- ไฟล์ CSS หลัก -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body id="home" tabindex="-1">
+  <a class="skip-link" href="#mainContent">ข้ามไปยังเนื้อหา</a>
 
   <!-- ================= Navbar ================= -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="logo">PW<span>.</span></a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#home" class="nav-link active">หน้าแรก</a>
+      <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+        <a href="#home" class="nav-link" aria-current="location">หน้าแรก</a>
+        <a href="#projects" class="nav-link">ผลงาน</a>
         <a href="#about" class="nav-link">เกี่ยวกับ</a>
         <a href="#education" class="nav-link">การศึกษา</a>
         <a href="#skills" class="nav-link">ทักษะ</a>
         <a href="#experience" class="nav-link">ประสบการณ์</a>
-        <a href="#projects" class="nav-link">ผลงาน</a>
         <a href="#goal" class="nav-link">เป้าหมาย</a>
         <a href="#contact" class="nav-link">ติดต่อ</a>
       </nav>
 
       <div class="nav-right">
-        <a href="#contact" class="btn btn-dark">จ้างงาน / ติดต่อ</a>
+        <a href="#contact" class="btn btn-dark">ติดต่องาน</a>
         <!-- ปุ่มเมนูมือถือ -->
         <button class="hamburger" id="hamburger" type="button" aria-label="เปิดเมนู" aria-controls="navLinks" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -42,45 +43,135 @@
     </div>
   </header>
 
+  <main class="container portfolio-layout" id="mainContent" tabindex="-1">
   <!-- ================= Hero / หน้าแรก ================= -->
-  <section class="hero" id="home" tabindex="-1">
-    <div class="container hero-grid">
+  <section class="hero profile-panel" aria-labelledby="profileName">
+      <div class="hero-art" aria-hidden="true"><span>PW</span></div>
 
       <!-- ข้อความแนะนำตัว -->
       <div class="hero-text">
-        <p class="badge">สวัสดีครับ ผมคือ</p>
-        <h1>Panuwat Woeiram<br /><span class="thai-name">ภาณุวัฒน์ เวยรัมย์</span></h1>
-        <h2 class="role">Frontend Developer <span>/</span> Web Developer <span>/</span> IoT Developer</h2>
+        <h1 id="profileName"><span lang="en">Panuwat Woeiram</span><span class="thai-name">ภาณุวัฒน์ เวยรัมย์</span></h1>
+        <h2 class="role" lang="en"><span class="keep-phrase">Web Developer</span> <span class="role-divider">/</span> <span class="keep-phrase">IoT Developer</span></h2>
         <p class="desc">
-          นักศึกษาชั้นปีที่ 4 สาขาวิทยาการคอมพิวเตอร์และนวัตกรรมข้อมูล
-          มีประสบการณ์พัฒนา Web Application และระบบ IoT ตั้งแต่ Frontend,
-          ฐานข้อมูล และ API ไปจนถึง Hardware, Sensor และ Dashboard
-          พร้อมนำระบบขึ้นใช้งานจริง
+          ผมพัฒนาเว็บและระบบ IoT ผลงานมีทั้ง
+          <span class="keep-phrase">เว็บแบ่งค่าใช้จ่ายกับเพื่อน</span>
+          และต้นแบบโรงเรือนที่ใช้กล้องตรวจสุขภาพพืช
         </p>
 
         <div class="hero-buttons">
-          <a href="#projects" class="btn btn-dark">ดูผลงานของผม</a>
-          <a href="mailto:panuwat.woeiram@gmail.com" class="btn btn-outline">ส่งอีเมลหาเลย</a>
+          <a href="#projects" class="btn btn-dark">ดูผลงาน</a>
+          <a href="/resume-panuwat.pdf" class="btn btn-outline">ดู CV</a>
+          <a href="mailto:panuwat.woeiram@gmail.com" class="btn btn-outline">ส่งอีเมล</a>
         </div>
 
         <div class="hero-links">
           <a href="https://github.com/Simai66" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="/en/" lang="en">English portfolio ↗</a>
           <a href="/th/">พอร์ตภาษาไทย ↗</a>
-          <a href="/resume-panuwat.pdf">ดู CV ↗</a>
         </div>
       </div>
 
-      <!-- รูปโปรไฟล์ -->
-      <div class="hero-photo">
-        <div class="photo-card" aria-hidden="true">PW</div>
+  </section>
 
-        <div class="mini-card">
-          <strong>GPAX 3.52</strong>
-          <span>วิทยาการคอมพิวเตอร์ฯ ปี 4</span>
-        </div>
+  <div class="portfolio-content">
+  <!-- ================= ผลงาน ================= -->
+  <section class="section" id="projects" tabindex="-1">
+    <div class="container">
+      <p class="section-tag">Projects</p>
+      <h2 class="section-title">ตัวอย่างผลงาน</h2>
+      <p class="section-sub">แต่ละโครงการทำอะไร และผมรับผิดชอบส่วนไหน</p>
+
+      <div class="projects-list">
+
+        <!-- โปรเจกต์ 1 -->
+        <article class="card project-card project-row">
+          <div class="project-thumb thumb-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+          <div class="project-body">
+            <span class="pill pill-blue">Web App</span>
+            <h3>KhuenKan — Friend Debt Tracker</h3>
+            <p>เว็บแบ่งค่าใช้จ่ายในกลุ่มเพื่อน ใช้บันทึกว่าใครจ่ายไปเท่าไร แต่ละคนต้องคืนเท่าไร และยังมียอดไหนค้างอยู่</p>
+            <h4>หน้าที่และส่วนที่พัฒนา</h4>
+            <ul class="resp-list">
+              <li>ออกแบบโครงสร้าง Web Application</li>
+              <li>พัฒนา Frontend ด้วย Next.js และ TypeScript</li>
+              <li>ออกแบบ UI ด้วย Tailwind CSS</li>
+              <li>ออกแบบฐานข้อมูลสำหรับผู้ใช้ กลุ่ม ค่าใช้จ่าย และการชำระเงิน</li>
+              <li>เชื่อมต่อระบบ Authentication และ Database ด้วย Supabase</li>
+              <li>นำเว็บขึ้นใช้งาน</li>
+            </ul>
+            <div class="tags small">
+              <span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>PostgreSQL</span>
+            </div>
+            <a class="project-link" href="https://github.com/Simai66/KhuenKan" target="_blank" rel="noopener">ดูโค้ดใน GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- โปรเจกต์ 2 -->
+        <article class="card project-card project-row">
+          <div class="project-thumb thumb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+          <div class="project-body">
+            <span class="pill pill-green">AI + IoT</span>
+            <h3>Smart Greenhouse</h3>
+            <p class="project-sub">AI-Based Smart Greenhouse System · กำลังพัฒนา</p>
+            <p>ต้นแบบโรงเรือนใช้ Raspberry Pi ประมวลผลภาพจากกล้องเพื่อตรวจสุขภาพพืช และส่งข้อมูลจากเซนเซอร์ไปแสดงบนแดชบอร์ดเว็บ</p>
+            <h4>หน้าที่และส่วนที่พัฒนา</h4>
+            <ul class="resp-list">
+              <li>พัฒนาระบบ Image Processing และ AI สำหรับตรวจสอบสุขภาพพืช</li>
+              <li>เชื่อมต่อ Camera และ Sensor กับ Raspberry Pi</li>
+              <li>พัฒนาระบบควบคุมอุปกรณ์ภายในโรงเรือน</li>
+              <li>ออกแบบระบบบันทึกและแสดงข้อมูลบน Dashboard</li>
+              <li>เชื่อมต่อข้อมูลระหว่าง Hardware, Server และ Web Application</li>
+            </ul>
+            <div class="tags small">
+              <span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>TensorFlow Lite</span><span>Raspberry Pi</span><span>IoT</span><span>Web Dashboard</span>
+            </div>
+            <a class="project-link" href="/th/work/smart-greenhouse/">ดูกรณีศึกษาและขอบเขตต้นแบบ ↗</a>
+          </div>
+        </article>
+
+        <!-- โปรเจกต์ 3 -->
+        <article class="card project-card project-row">
+          <div class="project-thumb thumb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></div>
+          <div class="project-body">
+            <span class="pill pill-green">IoT + Web</span>
+            <h3>MushCycle Smart</h3>
+            <p>ระบบ IoT สำหรับติดตามการทดลองย่อยสลายพลาสติก PLA ด้วยวัสดุเพาะเห็ดใช้แล้ว ผมทำแดชบอร์ดและช่วยทีมจัดลำดับงานก่อนแข่งขัน</p>
+            <h4>หน้าที่และส่วนที่พัฒนา</h4>
+            <ul class="resp-list">
+              <li>พัฒนา Web Dashboard สำหรับแสดงข้อมูล</li>
+              <li>ออกแบบโครงสร้างฐานข้อมูล</li>
+              <li>เชื่อมต่อข้อมูลจากระบบ IoT เข้ากับ Web Application</li>
+              <li>ช่วยทำแดชบอร์ดให้ทันสาธิตในการแข่งขันระดับประเทศ</li>
+            </ul>
+            <p>ทีมสาธิตงานได้ในวันแข่งขัน แต่ระบบยังทำงานต่อเนื่องได้ไม่เสถียร</p>
+            <div class="tags small">
+              <span>Next.js</span><span>Supabase</span><span>IoT</span><span>Web Dashboard</span>
+            </div>
+            <a class="project-link" href="https://github.com/Simai66/MushCycle-Smart-dashboard" target="_blank" rel="noopener">ดูโค้ดใน GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- โปรเจกต์ 4 -->
+        <article class="card project-card project-row">
+          <div class="project-thumb thumb-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+          <div class="project-body">
+            <span class="pill pill-blue">ML + IoT</span>
+            <h3>Microplastic Filter with Machine Learning</h3>
+            <p class="project-sub">ต้นแบบทดลอง</p>
+            <p>ต้นแบบวัดความขุ่นและอัตราการไหลของน้ำระหว่างทดลองกรองไมโครพลาสติก ผมทดลองใช้ Machine Learning เพื่อแนะนำปริมาณสารตกตะกอน</p>
+            <h4>หน้าที่และส่วนที่พัฒนา</h4>
+            <ul class="resp-list">
+              <li>เชื่อมเซนเซอร์วัดความขุ่นและอัตราการไหลกับ ESP32</li>
+              <li>ส่งค่าผ่าน MQTT ไปยัง Raspberry Pi เพื่อแสดงบนแดชบอร์ด Node-RED</li>
+              <li>พัฒนาระบบควบคุมปั๊ม</li>
+            </ul>
+            <div class="tags small">
+              <span>ESP32</span><span>Raspberry Pi</span><span>MQTT</span><span>Node-RED</span><span>Python</span><span>Machine Learning</span><span>IoT</span>
+            </div>
+          </div>
+        </article>
+
       </div>
-
     </div>
   </section>
 
@@ -92,24 +183,13 @@
 
       <div class="card">
         <p>
-          ผมชื่อ <strong>ภาณุวัฒน์ เวยรัมย์ (Panuwat Woeiram)</strong>
-          นักศึกษาชั้นปีที่ 4 สาขาวิทยาการคอมพิวเตอร์และนวัตกรรมข้อมูล
-          มีประสบการณ์พัฒนา Web Application และระบบ IoT จากโครงการด้าน Software,
-          Automation และ Data Integration โดยใช้ React, Next.js, TypeScript,
-          Tailwind CSS, Supabase, ESP32 และ Raspberry Pi
-        </p>
-        <p class="mt">
-          มีประสบการณ์ตั้งแต่การออกแบบโครงสร้างระบบ พัฒนา Frontend
-          เชื่อมต่อฐานข้อมูลและ API ไปจนถึงการนำระบบขึ้นใช้งานจริง
-          รวมถึงการทำงานร่วมกับ Hardware, Sensor, MQTT และ Dashboard สำหรับระบบ IoT
-        </p>
-        <p class="mt">
-          สนใจพัฒนาต่อยอดในสาย Frontend Development, Software Development และ IoT
-          โดยให้ความสำคัญกับโครงสร้างระบบที่ดูแลต่อได้ การออกแบบ UI ที่ใช้งานง่าย
-          และการพัฒนาระบบที่สามารถนำไปใช้งานได้จริง
+          ผมเรียนวิทยาการคอมพิวเตอร์และนวัตกรรมข้อมูล ชั้นปีที่ 4
+          ที่มหาวิทยาลัยราชภัฏสวนสุนันทา งานเว็บของผมครอบคลุมการทำหน้าจอ
+          การเชื่อม API และฐานข้อมูล ส่วนงาน IoT ผมเชื่อมเซนเซอร์กับ ESP32
+          หรือ Raspberry Pi เพื่อส่งข้อมูลไปแสดงบนแดชบอร์ด
         </p>
         <div class="about-stats">
-          <div class="stat"><strong>4+</strong><span>โปรเจกต์ที่ทำจริง</span></div>
+          <div class="stat"><strong>4</strong><span>ผลงานบนหน้านี้</span></div>
           <div class="stat"><strong>3.52</strong><span>GPAX</span></div>
           <div class="stat"><strong>Web + IoT</strong><span>สายงานที่ถนัด</span></div>
         </div>
@@ -195,7 +275,7 @@
     <div class="container">
       <p class="section-tag">Experience</p>
       <h2 class="section-title">ประสบการณ์และความสามารถ</h2>
-      <p class="section-sub">สิ่งที่ผมทำได้ ตั้งแต่ต้นน้ำถึงปลายน้ำ</p>
+      <p class="section-sub">งานที่เคยรับผิดชอบในโครงการเว็บและ IoT</p>
 
       <div class="card">
         <ul class="cap-list">
@@ -208,111 +288,8 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>พัฒนาระบบบน Raspberry Pi สำหรับงาน IoT และ AI</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>ใช้งาน Git และ GitHub สำหรับ Version Control และการจัดการ Source Code</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Deploy Web Application ผ่าน Vercel และ Cloud Services</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>ทำงานตั้งแต่ Prototype ไปจนถึงระบบที่สามารถสาธิตและนำไปใช้งานได้</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>ทำต้นแบบสำหรับสาธิตและทดสอบการเชื่อมต่อระหว่างอุปกรณ์กับเว็บ</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ผลงาน ================= -->
-  <section class="section" id="projects" tabindex="-1">
-    <div class="container">
-      <p class="section-tag">Projects</p>
-      <h2 class="section-title">ตัวอย่างผลงาน</h2>
-      <p class="section-sub">รายละเอียดแต่ละโครงการ พร้อมหน้าที่รับผิดชอบและเทคโนโลยีที่ใช้</p>
-
-      <div class="projects-list">
-
-        <!-- โปรเจกต์ 1 -->
-        <article class="card project-card project-row">
-          <div class="project-thumb thumb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
-          <div class="project-body">
-            <span class="pill pill-green">AI + IoT</span>
-            <h3>Smart Greenhouse</h3>
-            <p class="project-sub">AI-Based Smart Greenhouse System · กำลังพัฒนา</p>
-            <p>ระบบโรงเรือนอัจฉริยะสำหรับตรวจสอบสุขภาพพืชด้วย Computer Vision และ Artificial Intelligence พัฒนาระบบที่เชื่อมต่อกล้อง Sensor ระบบควบคุมอุปกรณ์ และ Web Dashboard โดยใช้ Raspberry Pi เป็นส่วนประมวลผลหลัก พร้อมระบบบันทึกข้อมูลและแสดงผลสถานะของโรงเรือน</p>
-            <h4>หน้าที่และส่วนที่พัฒนา</h4>
-            <ul class="resp-list">
-              <li>พัฒนาระบบ Image Processing และ AI สำหรับตรวจสอบสุขภาพพืช</li>
-              <li>เชื่อมต่อ Camera และ Sensor กับ Raspberry Pi</li>
-              <li>พัฒนาระบบควบคุมอุปกรณ์ภายในโรงเรือน</li>
-              <li>ออกแบบระบบบันทึกและแสดงข้อมูลบน Dashboard</li>
-              <li>เชื่อมต่อข้อมูลระหว่าง Hardware, Server และ Web Application</li>
-            </ul>
-            <div class="tags small">
-              <span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>TensorFlow Lite</span><span>Raspberry Pi</span><span>IoT</span><span>Web Dashboard</span>
-            </div>
-            <a class="project-link" href="/th/work/smart-greenhouse/">ดูกรณีศึกษาและขอบเขตต้นแบบ ↗</a>
-          </div>
-        </article>
-
-        <!-- โปรเจกต์ 2 -->
-        <article class="card project-card project-row">
-          <div class="project-thumb thumb-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
-          <div class="project-body">
-            <span class="pill pill-blue">Web App</span>
-            <h3>KhuenKan — Friend Debt Tracker</h3>
-            <p>Web Application สำหรับจัดการค่าใช้จ่ายและหนี้ระหว่างกลุ่มเพื่อน ออกแบบให้ผู้ใช้สามารถบันทึกค่าใช้จ่าย แบ่งยอดเงิน ติดตามยอดค้างชำระ และตรวจสอบประวัติรายการได้จากระบบเดียว</p>
-            <h4>หน้าที่และส่วนที่พัฒนา</h4>
-            <ul class="resp-list">
-              <li>ออกแบบโครงสร้าง Web Application</li>
-              <li>พัฒนา Frontend ด้วย Next.js และ TypeScript</li>
-              <li>ออกแบบ UI ด้วย Tailwind CSS</li>
-              <li>ออกแบบฐานข้อมูลสำหรับผู้ใช้ กลุ่ม ค่าใช้จ่าย และการชำระเงิน</li>
-              <li>เชื่อมต่อระบบ Authentication และ Database ด้วย Supabase</li>
-              <li>Deploy ระบบสำหรับใช้งานผ่าน Web</li>
-            </ul>
-            <div class="tags small">
-              <span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>PostgreSQL</span>
-            </div>
-            <a class="project-link" href="https://github.com/Simai66/KhuenKan" target="_blank" rel="noopener">ดูโค้ดใน GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- โปรเจกต์ 3 -->
-        <article class="card project-card project-row">
-          <div class="project-thumb thumb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></div>
-          <div class="project-body">
-            <span class="pill pill-green">IoT + Web</span>
-            <h3>MushCycle Smart</h3>
-            <p>ระบบติดตามและจัดการข้อมูลสำหรับโครงการย่อยสลาย PLA ด้วย Spent Mushroom Substrate โดยนำระบบ IoT และ Web Dashboard มาใช้สำหรับติดตามข้อมูลและแสดงผลการทดลอง</p>
-            <h4>หน้าที่และส่วนที่พัฒนา</h4>
-            <ul class="resp-list">
-              <li>พัฒนา Web Dashboard สำหรับแสดงข้อมูล</li>
-              <li>ออกแบบโครงสร้างฐานข้อมูล</li>
-              <li>เชื่อมต่อข้อมูลจากระบบ IoT เข้ากับ Web Application</li>
-              <li>จัดทำระบบสำหรับสาธิต Prototype ภายในระยะเวลาของโครงการ</li>
-            </ul>
-            <div class="tags small">
-              <span>Next.js</span><span>Supabase</span><span>IoT</span><span>Web Dashboard</span>
-            </div>
-            <a class="project-link" href="https://github.com/Simai66/MushCycle-Smart-dashboard" target="_blank" rel="noopener">ดูโค้ดใน GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- โปรเจกต์ 4 -->
-        <article class="card project-card project-row">
-          <div class="project-thumb thumb-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
-          <div class="project-body">
-            <span class="pill pill-blue">ML + IoT</span>
-            <h3>Microplastic Filter with Machine Learning</h3>
-            <p class="project-sub">ต้นแบบทดลอง</p>
-            <p>ระบบต้นแบบสำหรับทดลองกระบวนการกรองไมโครพลาสติกและแนะนำปริมาณสารตกตะกอนด้วย Machine Learning โดยเชื่อมต่อระบบตรวจวัดผ่าน ESP32 และ Raspberry Pi</p>
-            <h4>หน้าที่และส่วนที่พัฒนา</h4>
-            <ul class="resp-list">
-              <li>เชื่อมต่อ Turbidity Sensor และ Flow Sensor กับ ESP32</li>
-              <li>ส่งข้อมูลผ่าน MQTT ไปยัง Raspberry Pi</li>
-              <li>พัฒนา Dashboard ด้วย Node-RED</li>
-              <li>พัฒนาระบบควบคุม Pump</li>
-              <li>ทดลองใช้ Machine Learning สำหรับการแนะนำปริมาณสาร</li>
-              <li>ออกแบบเส้นทางข้อมูลจากเซนเซอร์เข้า ESP32 ส่งผ่าน MQTT ไปยัง Raspberry Pi แล้วแสดงผลบน Node-RED</li>
-            </ul>
-            <div class="tags small">
-              <span>ESP32</span><span>Raspberry Pi</span><span>MQTT</span><span>Node-RED</span><span>Python</span><span>Machine Learning</span><span>IoT</span>
-            </div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
@@ -327,23 +304,19 @@
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>แนวทางการทำงาน</h3>
           <p>
-            สนใจงานที่ได้มีส่วนร่วมตั้งแต่การวิเคราะห์ปัญหา ออกแบบ Solution
-            พัฒนาระบบ ทดสอบ และนำขึ้นใช้งานจริง สามารถทำงานได้ทั้งในส่วน Frontend,
-            Web Application และ IoT Integration และมีความสนใจในงานที่ต้องประสานงาน
-            ระหว่าง Software, Hardware และผู้ใช้งาน
+            ผมอยากเข้าใจว่าผู้ใช้ต้องการอะไร แล้วช่วยออกแบบ พัฒนา และทดสอบระบบ
+            โดยเฉพาะงานที่ต้องประสานระหว่างทีมซอฟต์แวร์ ทีมฮาร์ดแวร์ และผู้ใช้
           </p>
         </div>
 
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>เป้าหมายด้านอาชีพ</h3>
           <p>
-            ต้องการพัฒนาประสบการณ์ในสาย Frontend Development, Software Development
-            และ IoT รวมถึงงานด้าน Software Project ที่ได้ใช้ทั้งความเข้าใจด้านเทคนิค
-            การวางแผน และการทำงานร่วมกับทีม
+            ผมอยากทำงานพัฒนาเว็บหรือระบบ IoT และมีส่วนร่วมในการวางแผนงานกับทีม
           </p>
           <p class="mt">
-            เป้าหมายระยะยาวคือพัฒนาความสามารถจากการเป็นผู้พัฒนาระบบ
-            ไปสู่บทบาทที่สามารถเข้าใจทั้งด้าน Technology, Product และ Project Management
+            ระยะยาวผมอยากรับผิดชอบมากขึ้นทั้งการพัฒนาระบบ การตัดสินใจด้านผลิตภัณฑ์
+            และการประสานงานโครงการ
           </p>
           <div class="tags">
             <span>Frontend Developer</span>
@@ -360,18 +333,23 @@
     <div class="container">
       <p class="section-tag">Contact</p>
       <h2 class="section-title">ติดต่องาน</h2>
-      <p class="section-sub">พร้อมเริ่มงาน / ฝึกงาน / ฟรีแลนซ์ — ตอบไวครับ</p>
+      <p class="section-sub"><span class="keep-phrase">พร้อมเริ่มงาน</span> / ฝึกงาน / ฟรีแลนซ์</p>
 
       <div class="contact-grid">
         <a class="card contact-card" href="mailto:panuwat.woeiram@gmail.com">
           <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
           <strong>อีเมล</strong>
-          <span class="contact-value">panuwat.woeiram@gmail.com</span>
+          <span class="contact-value">panuwat.woeiram<wbr>@gmail.com</span>
+        </a>
+        <a class="card contact-card" href="tel:+66972917189">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.7 3.1a2 2 0 0 1-.5 2.1L8 10.2a16 16 0 0 0 5.8 5.8l1.3-1.3a2 2 0 0 1 2.1-.5l3.1.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <strong>โทรศัพท์</strong>
+          <span class="contact-value keep-phrase">097-291-7189</span>
         </a>
         <a class="card contact-card" href="https://github.com/Simai66" target="_blank" rel="noopener">
           <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
           <strong>GitHub</strong>
-          <span class="contact-value">github.com/Simai66</span>
+          <span class="contact-value">github.com/<wbr>Simai66</span>
         </a>
         <a class="card contact-card" href="/resume-panuwat.pdf">
           <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
@@ -381,6 +359,9 @@
       </div>
     </div>
   </section>
+
+  </div>
+  </main>
 
   <!-- ================= Footer ================= -->
   <footer class="footer">

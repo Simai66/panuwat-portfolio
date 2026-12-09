@@ -7,7 +7,7 @@
 //
 // ส่วน B (Motion — ทีมเดียวกับ Framer Motion รุ่น vanilla):
 //   5. Hero stagger ตอนเปิดหน้า  6. section fade+slide ครั้งแรก
-//   7. Skills stagger  8. รูปโปรไฟล์ scale-in
+//   7. Skills stagger  8. ภาพเปิดหน้า scale-in
 //
 // กฎ timing: duration 0.4–0.7s / stagger 0.08–0.15s / easeOut
 // ถ้าเปิด prefers-reduced-motion หรือโหลด Motion ไม่ได้
@@ -52,25 +52,32 @@ navLinks.querySelectorAll("a").forEach((link) => {
 
 // ---------- 2 + 3 + 4. scroll: navbar / เมนู active / ปุ่ม top ----------
 const navbar = document.getElementById("navbar");
-const sections = document.querySelectorAll("section[id]");
+const sections = document.querySelectorAll(".portfolio-content section[id]");
 const navItems = document.querySelectorAll(".nav-link");
 const toTop = document.getElementById("toTop");
 
-window.addEventListener("scroll", () => {
+function updateNavigation() {
   const y = window.scrollY;
 
   navbar.classList.toggle("scrolled", y > 10); // พื้นหลังเปลี่ยนนุ่มๆ ด้วย CSS transition
 
-  let current = "";
+  let current = "home";
   sections.forEach((sec) => {
-    if (y >= sec.offsetTop - 120) current = sec.id;
+    if (sec.getBoundingClientRect().top <= navbar.offsetHeight + 24) current = sec.id;
   });
+  if (y + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+    current = sections[sections.length - 1].id;
+  }
   navItems.forEach((item) => {
-    item.classList.toggle("active", item.getAttribute("href") === "#" + current);
+    if (item.hash === "#" + current) item.setAttribute("aria-current", "location");
+    else item.removeAttribute("aria-current");
   });
 
   toTop.classList.toggle("show", y > 500);
-}, { passive: true });
+}
+
+window.addEventListener("scroll", updateNavigation, { passive: true });
+updateNavigation();
 
 toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -95,12 +102,12 @@ if (hasMotion) {
   hide(heroItems);
   fadeUp(heroItems, { delay: stagger(0.12, { startDelay: 0.1 }) });
 
-  // ---------- 8. รูปโปรไฟล์: scale-in เบาๆ พร้อม hero ----------
-  const heroPhoto = document.querySelector(".hero-photo");
-  if (heroPhoto) {
-    heroPhoto.style.opacity = "0";
+  // ---------- 8. ภาพเปิดหน้า: scale-in เบาๆ พร้อม hero ----------
+  const heroArt = document.querySelector(".hero-art");
+  if (heroArt) {
+    heroArt.style.opacity = "0";
     animate(
-      heroPhoto,
+      heroArt,
       { opacity: [0, 1], scale: [0.96, 1] },
       { duration: 0.7, ease: EASE, delay: 0.25 }
     );
@@ -134,6 +141,6 @@ if (hasMotion) {
     { threshold: 0.15 }
   );
 
-  // สังเกตทุก section ยกเว้น hero (hero เล่นตั้งแต่เปิดหน้าแล้ว)
-  document.querySelectorAll("section:not(.hero)").forEach((sec) => io.observe(sec));
+  // ช่องทางติดต่อควรมองเห็นทันทีเมื่อเข้าจากเมนูหรือ URL #contact
+  document.querySelectorAll("section:not(.hero, #contact)").forEach((sec) => io.observe(sec));
 }
