@@ -68,13 +68,33 @@ function updateOrbits() {
 motionPreference.addEventListener("change", updateOrbits);
 updateOrbits();
 
-const heroMessages = ["สวัสดีครับ!", "ไปดูผลงานกัน", "Web + IoT"];
-let heroClickCount = 0;
+const heroMessages = [
+  "เจอบั๊กอีกแล้ว!",
+  "เซนเซอร์พังอีกแล้ว!",
+  "เมื่อกี้ยังรันได้อยู่เลย",
+  "MQTT เงียบกริบ",
+  "ESP32 หลุด Wi-Fi",
+  "แดชบอร์ดไม่อัปเดต",
+  "สายจัมเปอร์หลุดเฉย",
+  "พอร์ต USB หายไปไหน",
+  "บอร์ดรีบูตเองเฉย",
+  "ลืมต่อ GND",
+  "ไฟเข้า แต่บอร์ดนิ่ง",
+  "อ่านค่าได้ศูนย์หมด",
+  "ปั๊มทำงานเองเฉย",
+  "แบตหมดกลางเดโม",
+  "ส่ง MQTT ผิด topic",
+  "กด Deploy ผิด branch",
+  "ใช้ได้แค่บนเครื่องผม",
+  "API ตอบ 404 อีกแล้ว",
+  "Build ผ่าน แต่หน้าเว็บขาว",
+  "แก้บั๊กหนึ่ง แถมอีกสอง",
+];
 
 heroArt.addEventListener("click", () => {
   const message = document.createElement("span");
-  message.textContent = heroMessages[heroClickCount % heroMessages.length];
-  heroClickCount += 1;
+  const choices = heroMessages.filter((text) => text !== heroFeedback.textContent);
+  message.textContent = choices[Math.floor(Math.random() * choices.length)];
   heroFeedback.replaceChildren(message);
   if (motionPreference.matches) return;
 
