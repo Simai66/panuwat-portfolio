@@ -25,6 +25,7 @@
   --blue: #2563eb;
   --blue-bg: #e8effd;
   --radius: 16px;
+  --header-height: 65px;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
@@ -36,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -173,7 +175,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: calc(var(--header-height) - 1px);
 }
 
 .logo {
@@ -316,41 +318,12 @@ img {
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   aspect-ratio: 1 / 1;
-  background: var(--bg-gray);
-}
-
-.photo-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* รูปโปรไฟล์ขยับนุ่มๆ ตอน hover */
-  transition: transform 0.5s ease-out;
-}
-
-.photo-card:hover img {
-  transform: scale(1.03);
-}
-
-.photo-fallback {
-  width: 100%;
-  height: 100%;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  display: grid;
+  place-items: center;
   background: linear-gradient(135deg, #f0f0f0, #e2e2e2);
-}
-
-.photo-fallback span {
+  color: var(--muted);
   font-size: 72px;
   font-weight: 800;
-  color: #bbb;
-}
-
-.photo-fallback small {
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .mini-card {
@@ -741,7 +714,6 @@ img {
 
   .btn:hover,
   .project-card:hover,
-  .photo-card:hover img,
   .project-card:hover .project-thumb svg {
     transform: none;
   }
@@ -772,7 +744,9 @@ img {
 
   .nav-links {
     position: absolute;
-    top: 64px;
+    top: 100%;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
     left: 0;
     right: 0;
     background: #fff;

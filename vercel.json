@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/:locale(en|th)/:path*",
+      "destination": "https://panuwat-portfolio.web.app/:locale/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/resume-panuwat.pdf",
+      "destination": "https://panuwat-portfolio.web.app/resume-panuwat.pdf",
+      "permanent": false
+    }
+  ]
+}

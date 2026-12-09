@@ -35,7 +35,7 @@
       <div class="nav-right">
         <a href="#contact" class="btn btn-dark">จ้างงาน / ติดต่อ</a>
         <!-- ปุ่มเมนูมือถือ -->
-        <button class="hamburger" id="hamburger" aria-label="เปิดเมนู">
+        <button class="hamburger" id="hamburger" type="button" aria-label="เปิดเมนู" aria-controls="navLinks" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -43,7 +43,7 @@
   </header>
 
   <!-- ================= Hero / หน้าแรก ================= -->
-  <section class="hero" id="home">
+  <section class="hero" id="home" tabindex="-1">
     <div class="container hero-grid">
 
       <!-- ข้อความแนะนำตัว -->
@@ -65,20 +65,15 @@
 
         <div class="hero-links">
           <a href="https://github.com/Simai66" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://panuwat-portfolio.web.app/en" target="_blank" rel="noopener">Portfolio ↗</a>
+          <a href="/en/" lang="en">English portfolio ↗</a>
+          <a href="/th/">พอร์ตภาษาไทย ↗</a>
+          <a href="/resume-panuwat.pdf">ดู CV ↗</a>
         </div>
       </div>
 
       <!-- รูปโปรไฟล์ -->
       <div class="hero-photo">
-        <div class="photo-card">
-          <!-- ใส่ไฟล์รูปของคุณที่ assets/profile.jpg -->
-          <img src="assets/profile.jpg" alt="รูปโปรไฟล์ Panuwat Woeiram" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='flex';" />
-          <div class="photo-fallback" id="photoFallback">
-            <span>PW</span>
-            <small>ใส่รูปที่ assets/profile.jpg</small>
-          </div>
-        </div>
+        <div class="photo-card" aria-hidden="true">PW</div>
 
         <div class="mini-card">
           <strong>GPAX 3.52</strong>
@@ -90,7 +85,7 @@
   </section>
 
   <!-- ================= เกี่ยวกับฉัน ================= -->
-  <section class="section" id="about">
+  <section class="section" id="about" tabindex="-1">
     <div class="container">
       <p class="section-tag">About Me</p>
       <h2 class="section-title">เกี่ยวกับฉัน</h2>
@@ -123,7 +118,7 @@
   </section>
 
   <!-- ================= การศึกษา ================= -->
-  <section class="section section-gray" id="education">
+  <section class="section section-gray" id="education" tabindex="-1">
     <div class="container">
       <p class="section-tag">Education</p>
       <h2 class="section-title">การศึกษา</h2>
@@ -143,7 +138,7 @@
   </section>
 
   <!-- ================= ทักษะ ================= -->
-  <section class="section" id="skills">
+  <section class="section" id="skills" tabindex="-1">
     <div class="container">
       <p class="section-tag">Skills</p>
       <h2 class="section-title">ทักษะด้านเทคนิค</h2>
@@ -196,7 +191,7 @@
   </section>
 
   <!-- ================= ประสบการณ์และความสามารถ ================= -->
-  <section class="section section-gray" id="experience">
+  <section class="section section-gray" id="experience" tabindex="-1">
     <div class="container">
       <p class="section-tag">Experience</p>
       <h2 class="section-title">ประสบการณ์และความสามารถ</h2>
@@ -220,7 +215,7 @@
   </section>
 
   <!-- ================= ผลงาน ================= -->
-  <section class="section" id="projects">
+  <section class="section" id="projects" tabindex="-1">
     <div class="container">
       <p class="section-tag">Projects</p>
       <h2 class="section-title">ตัวอย่างผลงาน</h2>
@@ -234,7 +229,7 @@
           <div class="project-body">
             <span class="pill pill-green">AI + IoT</span>
             <h3>Smart Greenhouse</h3>
-            <p class="project-sub">AI-Based Smart Greenhouse System</p>
+            <p class="project-sub">AI-Based Smart Greenhouse System · กำลังพัฒนา</p>
             <p>ระบบโรงเรือนอัจฉริยะสำหรับตรวจสอบสุขภาพพืชด้วย Computer Vision และ Artificial Intelligence พัฒนาระบบที่เชื่อมต่อกล้อง Sensor ระบบควบคุมอุปกรณ์ และ Web Dashboard โดยใช้ Raspberry Pi เป็นส่วนประมวลผลหลัก พร้อมระบบบันทึกข้อมูลและแสดงผลสถานะของโรงเรือน</p>
             <h4>หน้าที่และส่วนที่พัฒนา</h4>
             <ul class="resp-list">
@@ -247,6 +242,7 @@
             <div class="tags small">
               <span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>TensorFlow Lite</span><span>Raspberry Pi</span><span>IoT</span><span>Web Dashboard</span>
             </div>
+            <a class="project-link" href="/th/work/smart-greenhouse/">ดูกรณีศึกษาและขอบเขตต้นแบบ ↗</a>
           </div>
         </article>
 
@@ -300,6 +296,7 @@
           <div class="project-body">
             <span class="pill pill-blue">ML + IoT</span>
             <h3>Microplastic Filter with Machine Learning</h3>
+            <p class="project-sub">ต้นแบบทดลอง</p>
             <p>ระบบต้นแบบสำหรับทดลองกระบวนการกรองไมโครพลาสติกและแนะนำปริมาณสารตกตะกอนด้วย Machine Learning โดยเชื่อมต่อระบบตรวจวัดผ่าน ESP32 และ Raspberry Pi</p>
             <h4>หน้าที่และส่วนที่พัฒนา</h4>
             <ul class="resp-list">
@@ -308,7 +305,7 @@
               <li>พัฒนา Dashboard ด้วย Node-RED</li>
               <li>พัฒนาระบบควบคุม Pump</li>
               <li>ทดลองใช้ Machine Learning สำหรับการแนะนำปริมาณสาร</li>
-              <li>ออกแบบ Data Flow ระหว่าง Sensor, Server และ Dashboard</li>
+              <li>ออกแบบเส้นทางข้อมูลจากเซนเซอร์เข้า ESP32 ส่งผ่าน MQTT ไปยัง Raspberry Pi แล้วแสดงผลบน Node-RED</li>
             </ul>
             <div class="tags small">
               <span>ESP32</span><span>Raspberry Pi</span><span>MQTT</span><span>Node-RED</span><span>Python</span><span>Machine Learning</span><span>IoT</span>
@@ -321,7 +318,7 @@
   </section>
 
   <!-- ================= แนวทาง + เป้าหมาย ================= -->
-  <section class="section section-gray" id="goal">
+  <section class="section section-gray" id="goal" tabindex="-1">
     <div class="container">
       <p class="section-tag">Career Goal</p>
       <h2 class="section-title">แนวทางการทำงานและเป้าหมาย</h2>
@@ -359,7 +356,7 @@
   </section>
 
   <!-- ================= ติดต่อ ================= -->
-  <section class="section" id="contact">
+  <section class="section" id="contact" tabindex="-1">
     <div class="container">
       <p class="section-tag">Contact</p>
       <h2 class="section-title">ติดต่องาน</h2>
@@ -376,10 +373,10 @@
           <strong>GitHub</strong>
           <span class="contact-value">github.com/Simai66</span>
         </a>
-        <a class="card contact-card" href="https://panuwat-portfolio.web.app/en" target="_blank" rel="noopener">
+        <a class="card contact-card" href="/resume-panuwat.pdf">
           <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-          <strong>Portfolio (เก่า)</strong>
-          <span class="contact-value">panuwat-portfolio.web.app</span>
+          <strong>CV</strong>
+          <span class="contact-value">เปิดไฟล์ PDF</span>
         </a>
       </div>
     </div>

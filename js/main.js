@@ -23,12 +23,31 @@ const hasMotion = typeof window.Motion !== "undefined" && !reducedMotion;
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
 
+function setMenuOpen(open) {
+  navLinks.classList.toggle("open", open);
+  hamburger.setAttribute("aria-expanded", String(open));
+  hamburger.setAttribute("aria-label", open ? "ปิดเมนู" : "เปิดเมนู");
+}
+
 hamburger.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+  setMenuOpen(!navLinks.classList.contains("open"));
+});
+
+hamburger.closest("header").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    setMenuOpen(false);
+    hamburger.focus();
+  }
 });
 
 navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => navLinks.classList.remove("open"));
+  link.addEventListener("click", () => {
+    if (!navLinks.classList.contains("open")) return;
+
+    const section = document.getElementById(link.hash.slice(1));
+    setMenuOpen(false);
+    section?.focus({ preventScroll: true });
+  });
 });
 
 // ---------- 2 + 3 + 4. scroll: navbar / เมนู active / ปุ่ม top ----------
