@@ -16,8 +16,76 @@
 
 // ---------- ตั้งค่ากลาง ----------
 const EASE = [0.22, 1, 0.36, 1]; // easeOut นุ่มๆ (ไม่เด้ง)
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = motionPreference.matches;
 const hasMotion = typeof window.Motion !== "undefined" && !reducedMotion;
+
+const themeToggle = document.getElementById("themeToggle");
+const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
+let savedTheme;
+
+try {
+  savedTheme = localStorage.getItem("portfolio-theme");
+} catch {
+  // The theme still works when storage is unavailable.
+}
+
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+}
+
+applyTheme(savedTheme ? savedTheme === "dark" : themePreference.matches);
+
+themeToggle.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  applyTheme(dark);
+  try {
+    localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
+  } catch {
+    // Keep the selected theme for this page.
+  }
+});
+
+const heroArt = document.getElementById("heroArt");
+const heroCharacter = heroArt.querySelector(".hero-character");
+const heroFeedback = document.getElementById("heroFeedback");
+const orbitSvg = heroArt.querySelector("svg");
+let orbitStarted = false;
+
+function updateOrbits() {
+  if (!motionPreference.matches) {
+    orbitSvg.unpauseAnimations();
+    if (!orbitStarted) {
+      orbitSvg.querySelectorAll("animateMotion").forEach((orbit) => orbit.beginElement());
+      orbitStarted = true;
+    }
+  } else {
+    orbitSvg.pauseAnimations();
+  }
+}
+
+motionPreference.addEventListener("change", updateOrbits);
+updateOrbits();
+
+const heroMessages = ["สวัสดีครับ!", "ไปดูผลงานกัน", "Web + IoT"];
+let heroClickCount = 0;
+
+heroArt.addEventListener("click", () => {
+  const message = document.createElement("span");
+  message.textContent = heroMessages[heroClickCount % heroMessages.length];
+  heroClickCount += 1;
+  heroFeedback.replaceChildren(message);
+  if (motionPreference.matches) return;
+
+  heroCharacter.getAnimations().forEach((animation) => animation.cancel());
+  heroCharacter.animate([
+    { transform: "scale(0.94, 0.88)", offset: 0 },
+    { transform: "translateY(-12px) scale(1.04, 1.08)", offset: 0.32 },
+    { transform: "scale(1.03, 0.96)", offset: 0.68 },
+    { transform: "none" },
+  ], { duration: 520, easing: "cubic-bezier(.2, .8, .2, 1)" });
+});
 
 // ---------- 1. เมนูมือถือ ----------
 const hamburger = document.getElementById("hamburger");
@@ -103,7 +171,6 @@ if (hasMotion) {
   fadeUp(heroItems, { delay: stagger(0.12, { startDelay: 0.1 }) });
 
   // ---------- 8. ภาพเปิดหน้า: scale-in เบาๆ พร้อม hero ----------
-  const heroArt = document.querySelector(".hero-art");
   if (heroArt) {
     heroArt.style.opacity = "0";
     animate(
